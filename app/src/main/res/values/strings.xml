@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">کد رنگ مقاومت</string>
+    <string name="app_subtitle">ابزار محاسباتی الکترونیک</string>
+    <string name="app_standard_badge">استاندارد IEC 60062</string>
+    <string name="app_offline_badge">آفلاین</string>
+
+    <!-- Navigation & Actions -->
+    <string name="cd_back">بازگشت</string>
+    <string name="cd_toggle_theme">تغییر پوسته روشن و تاریک</string>
+    <string name="cd_app_logo">نشان برنامه کد رنگ مقاومت</string>
+    <string name="cd_reset">بازنشانی</string>
+    <string name="cd_copy_result">کپی مقدار مقاومت</string>
+    <string name="action_reset">بازنشانی</string>
+    <string name="action_copied">در حافظه کپی شد</string>
+    <string name="action_design_system">راهنمای هویت بصری</string>
+
+    <!-- Dashboard Cards -->
+    <string name="card_calculator_title">محاسبه کد رنگ مقاومت</string>
+    <string name="card_calculator_desc">انتخاب رنگ نوارها برای ۴، ۵ و ۶ نواره</string>
+    <string name="card_converter_title">تبدیل مقدار مقاومت به کد رنگ</string>
+    <string name="card_converter_desc">ورود مقدار اهم، کیلواهم یا مگااهم</string>
+    <string name="card_chart_title">جدول استاندارد رنگ مقاومت</string>
+    <string name="card_chart_desc">مرجع کامل ۱۲ رنگ استاندارد IEC</string>
+    <string name="card_about_title">درباره من</string>
+    <string name="card_about_desc">مهندس محمد ویسی • الکترونیک</string>
+
+    <!-- Band Counts -->
+    <string name="band_4">۴ نواره</string>
+    <string name="band_5">۵ نواره</string>
+    <string name="band_6">۶ نواره</string>
+
+    <!-- Band Labels -->
+    <string name="band_digit_1">رقم اول</string>
+    <string name="band_digit_2">رقم دوم</string>
+    <string name="band_digit_3">رقم سوم</string>
+    <string name="band_multiplier">ضریب</string>
+    <string name="band_tolerance">تلورانس</string>
+    <string name="band_tempco">ضریب دما</string>
+
+    <!-- Results & Units -->
+    <string name="result_title">مقدار مقاومت محاسبه‌شده</string>
+    <string name="unit_ohm">اهم (Ω)</string>
+    <string name="unit_kohm">کیلواهم (kΩ)</string>
+    <string name="unit_mohm">مگااهم (MΩ)</string>
+    <string name="unit_ohm_short">Ω</string>
+    <string name="unit_kohm_short">kΩ</string>
+    <string name="unit_mohm_short">MΩ</string>
+    <string name="label_ohms">اهم</string>
+    <string name="label_kilohms">کیلواهم</string>
+    <string name="label_megohms">مگااهم</string>
+    <string name="label_tolerance">تلورانس</string>
+    <string name="label_tempco">ضریب دما (PPM)</string>
+    <string name="label_range">بازه مجاز</string>
+    <string name="label_not_applicable">—</string>
+    <string name="label_select_band_hint">برای تغییر رنگ، روی هر نوار ضربه بزنید</string>
+    <string name="label_active_band">نوار انتخاب‌شده: %1$s</string>
+
+    <!-- Converter Screen -->
+    <string name="converter_input_label">مقدار مقاومت را وارد کنید</string>
+    <string name="converter_input_placeholder">مثلاً 4.7 یا 220</string>
+    <string name="converter_unit_label">واحد اندازه‌گیری</string>
+    <string name="converter_tolerance_label">تلورانس (دقت)</string>
+    <string name="converter_tempco_label">ضریب دمایی (PPM/°C)</string>
+    <string name="converter_presets_label">مقادیر پرکاربرد</string>
+    <string name="converter_result_bands">ترتیب نوارهای رنگی</string>
+    <string name="converter_error_invalid">لطفاً یک مقدار عددی معتبر بزرگ‌تر از صفر وارد کنید.</string>
+    <string name="converter_error_range">مقدار واردشده خارج از بازه استاندارد کد رنگ است.</string>
+    <string name="converter_rounded_note">نزدیک‌ترین مقدار استاندارد: %1$s</string>
+
+    <!-- Chart Screen -->
+    <string name="chart_subtitle">استاندارد بین‌المللی IEC 60062 — ۱۲ رنگ مرجع</string>
+    <string name="chart_col_digit">رقم</string>
+    <string name="chart_col_multiplier">ضریب</string>
+    <string name="chart_col_tolerance">تلورانس</string>
+    <string name="chart_col_tempco">ضریب دما</string>
+    <string name="chart_filter_all">همه رنگ‌ها</string>
+    <string name="chart_filter_digits">ارقام (۰ تا ۹)</string>
+    <string name="chart_filter_tolerance">دارای تلورانس</string>
+    <string name="chart_filter_tempco">دارای ضریب دما</string>
+
+    <!-- About Screen -->
+    <string name="about_name">مهندس محمد ویسی</string>
+    <string name="about_degree_1">کارشناس ارشد الکترونیک</string>
+    <string name="about_degree_2">کارشناسی مهندسی نرم‌افزار</string>
+    <string name="about_description">«این اپلیکیشن با هدف ارائه ابزاری ساده، دقیق و کاربردی برای محاسبه کد رنگ مقاومت‌های الکترونیکی طراحی شده است تا دانشجویان، هنرجویان الکترونیک، تعمیرکاران و علاقه‌مندان بتوانند به‌راحتی مقدار مقاومت را از روی نوارهای رنگی تشخیص دهند.»</string>
+    <string name="about_footer">طراحی و توسعه: مهندس محمد ویسی</string>
+    <string name="about_version">نسخه ۱.۰ • استاندارد IEC 60062</string>
+    <string name="about_feature_offline">کاملاً آفلاین</string>
+    <string name="about_feature_bands">۴، ۵ و ۶ نواره</string>
+    <string name="about_feature_iec">دقت استاندارد</string>
+    <string name="about_palette_title">پالت رنگی و تایپوگرافی برند</string>
+
+    <!-- Theme Labels -->
+    <string name="theme_dark">حالت شب</string>
+    <string name="theme_light">حالت روز</string>
+
+    <!-- Resistor Colors (Persian) -->
+    <string name="color_black">مشکی</string>
+    <string name="color_brown">قهوه‌ای</string>
+    <string name="color_red">قرمز</string>
+    <string name="color_orange">نارنجی</string>
+    <string name="color_yellow">زرد</string>
+    <string name="color_green">سبز</string>
+    <string name="color_blue">آبی</string>
+    <string name="color_violet">بنفش</string>
+    <string name="color_gray">خاکستری</string>
+    <string name="color_white">سفید</string>
+    <string name="color_gold">طلایی</string>
+    <string name="color_silver">نقره‌ای</string>
+</resources>

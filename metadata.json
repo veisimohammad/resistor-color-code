@@ -1,0 +1,6 @@
+{
+  "name": "کد رنگ مقاومت",
+  "description": "ابزار محاسباتی و مرجع کد رنگ مقاومت‌های الکترونیکی (۴، ۵ و ۶ نواره) با رابط کاربری سه‌بعدی — طراحی و توسعه توسط مهندس محمد ویسی",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
