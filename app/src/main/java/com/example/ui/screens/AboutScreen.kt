@@ -48,7 +48,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.plus
 import androidx.compose.ui.unit.sp
 import com.example.R
 import com.example.ui.components.ElectronicsTopBar
@@ -158,7 +157,7 @@ fun AboutScreen(
 
                     Text(
                         text = stringResource(R.string.about_name),
-                        style = MaterialTheme.typography.headlineLarge.copy(fontSize = MaterialTheme.typography.headlineLarge.fontSize + 4.sp, lineHeight = MaterialTheme.typography.headlineLarge.lineHeight + 4.sp),
+                        style = MaterialTheme.typography.headlineLarge.copy(fontSize = (MaterialTheme.typography.headlineLarge.fontSize.value + 4f).sp, lineHeight = (MaterialTheme.typography.headlineLarge.lineHeight.value + 4f).sp),
                         fontWeight = FontWeight.ExtraBold,
                         color = IceWhite,
                         textAlign = TextAlign.Center,
