@@ -58,6 +58,203 @@ import com.example.ui.theme.MetallicGold
 import com.example.ui.theme.ResistorAppTheme
 
 @Composable
+fun AboutScreen(
+    isDarkTheme: Boolean,
+    showBackButton: Boolean,
+    onBack: () -> Unit,
+    onToggleTheme: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    BackHandler(onBack = onBack)
+
+    val extended = ResistorAppTheme.extended
+    Box(
+        modifier = modifier.fillMaxSize(),
+        contentAlignment = Alignment.TopCenter,
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .widthIn(max = 760.dp),
+        ) {
+            ElectronicsTopBar(
+                title = stringResource(R.string.card_about_title),
+                subtitle = stringResource(R.string.app_name),
+                isDarkTheme = isDarkTheme,
+                onToggleTheme = onToggleTheme,
+                onBack = if (showBackButton) onBack else null,
+            )
+
+            Column(
+                modifier = Modifier
+                    .weight(1f)
+                    .verticalScroll(rememberScrollState())
+                    .navigationBarsPadding()
+                    .padding(horizontal = 20.dp)
+                    .padding(bottom = 28.dp),
+                verticalArrangement = Arrangement.spacedBy(16.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
+                // Hero Developer Profile Card
+                val profileShape = RoundedCornerShape(28.dp)
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .shadow(
+                            elevation = 16.dp,
+                            shape = profileShape,
+                            ambientColor = MetallicGold.copy(alpha = 0.2f),
+                            spotColor = extended.shadowColor,
+                        )
+                        .clip(profileShape)
+                        .background(
+                            Brush.linearGradient(
+                                colors = listOf(
+                                    extended.heroGradientStart,
+                                    extended.heroGradientMid,
+                                    extended.heroGradientEnd,
+                                ),
+                            ),
+                        )
+                        .border(
+                            width = 1.4.dp,
+                            brush = Brush.linearGradient(
+                                colors = listOf(
+                                    Color.White.copy(alpha = 0.55f),
+                                    MetallicGold.copy(alpha = 0.72f),
+                                    BrightCyan.copy(alpha = 0.55f),
+                                ),
+                            ),
+                            shape = profileShape,
+                        )
+                        .padding(horizontal = 24.dp, vertical = 28.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    // 3D Engineering Profile Medallion
+                    Box(
+                        modifier = Modifier
+                            .size(128.dp)
+                            .shadow(14.dp, CircleShape)
+                            .clip(CircleShape)
+                            .background(DeepNavy)
+                            .border(
+                                width = 2.5.dp,
+                                brush = Brush.linearGradient(
+                                    colors = listOf(MetallicGold, BrightCyan, MetallicGold),
+                                ),
+                                shape = CircleShape,
+                            ),
+                    ) {
+                        Image(
+                            painter = painterResource(id = R.drawable.img_icon_developer_1796584732237),
+                            contentDescription = stringResource(R.string.about_name),
+                            contentScale = ContentScale.Crop,
+                            modifier = Modifier.fillMaxSize(),
+                        )
+                    }
+
+                    Text(
+                        text = stringResource(R.string.about_name),
+                        style = MaterialTheme.typography.headlineLarge.copy(fontSize = MaterialTheme.typography.headlineLarge.fontSize + 4.sp, lineHeight = MaterialTheme.typography.headlineLarge.lineHeight + 4.sp),
+                        fontWeight = FontWeight.ExtraBold,
+                        color = IceWhite,
+                        textAlign = TextAlign.Center,
+                        modifier = Modifier.testTag("about_developer_name"),
+                    )
+
+                    // Engineering Degrees
+                    Column(
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        DegreeChip(
+                            icon = Icons.Rounded.Memory,
+                            text = stringResource(R.string.about_degree_1),
+                            accent = MetallicGold,
+                        )
+                        DegreeChip(
+                            icon = Icons.Rounded.Code,
+                            text = stringResource(R.string.about_degree_2),
+                            accent = BrightCyan,
+                        )
+                    }
+                }
+
+                // Exact Requested Persian Description Quote Card
+                PremiumGlassCard(
+                    accentColor = extended.gold,
+                    cornerRadius = 24.dp,
+                    contentPadding = 20.dp,
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    Text(
+                        text = stringResource(R.string.about_description),
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = MaterialTheme.colorScheme.onSurface,
+                        textAlign = TextAlign.Justify,
+                        lineHeight = 34.sp,
+                        modifier = Modifier.testTag("about_description_text"),
+                    )
+
+                    Spacer(modifier = Modifier.height(16.dp))
+                    HorizontalDivider(color = extended.cardBorder)
+                    Spacer(modifier = Modifier.height(14.dp))
+
+                    // 3 Technical Highlight Pills
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        FeatureBadge(
+                            icon = Icons.Rounded.OfflinePin,
+                            label = stringResource(R.string.about_feature_offline),
+                            accent = extended.emerald,
+                            modifier = Modifier.weight(1f),
+                        )
+                        FeatureBadge(
+                            icon = Icons.Rounded.Tune,
+                            label = stringResource(R.string.about_feature_bands),
+                            accent = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier.weight(1f),
+                        )
+                        FeatureBadge(
+                            icon = Icons.Rounded.Verified,
+                            label = stringResource(R.string.about_feature_iec),
+                            accent = extended.cyan,
+                            modifier = Modifier.weight(1f),
+                        )
+                    }
+                }
+
+                Spacer(modifier = Modifier.height(4.dp))
+
+                // Footer & Version
+                Column(
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(4.dp),
+                ) {
+                    Text(
+                        text = stringResource(R.string.about_footer),
+                        style = MaterialTheme.typography.titleSmall,
+                        fontWeight = FontWeight.Bold,
+                        color = extended.gold,
+                        textAlign = TextAlign.Center,
+                        modifier = Modifier.testTag("about_footer_text"),
+                    )
+                    Text(
+                        text = stringResource(R.string.about_version),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = extended.subtleText,
+                        textAlign = TextAlign.Center,
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
 private fun DegreeChip(
     icon: ImageVector,
     text: String,
