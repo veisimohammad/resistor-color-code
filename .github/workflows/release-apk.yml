@@ -24,6 +24,11 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
 
+      - name: Run release unit tests
+        run: |
+          chmod +x ./gradlew
+          ./gradlew --no-daemon testReleaseUnitTest
+
       - name: Configure release signing
         env:
           KEYSTORE_BASE64: ${{ secrets.RELEASE_KEYSTORE_BASE64 }}
@@ -40,10 +45,8 @@ jobs:
           echo "STORE_PASSWORD=${STORE_PASSWORD}" >> "${GITHUB_ENV}"
           echo "KEY_PASSWORD=${KEY_PASSWORD}" >> "${GITHUB_ENV}"
 
-      - name: Run release unit tests and assemble signed release APK
-        run: |
-          chmod +x ./gradlew
-          ./gradlew --no-daemon clean testReleaseUnitTest assembleRelease
+      - name: Assemble signed release APK
+        run: ./gradlew --no-daemon assembleRelease
 
       - name: Verify APK signature
         run: |
