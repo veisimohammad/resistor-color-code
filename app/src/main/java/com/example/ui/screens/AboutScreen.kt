@@ -48,10 +48,12 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.plus
 import androidx.compose.ui.unit.sp
 import com.example.R
 import com.example.ui.components.ElectronicsTopBar
 import com.example.ui.components.PremiumGlassCard
+import com.example.ui.theme.BrightCyan
 import com.example.ui.theme.DeepNavy
 import com.example.ui.theme.IceWhite
 import com.example.ui.theme.MetallicGold
