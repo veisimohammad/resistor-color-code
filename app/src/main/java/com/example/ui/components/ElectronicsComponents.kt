@@ -377,7 +377,7 @@ fun MetricReadoutTile(
             text = value,
             fontFamily = JetBrainsMonoFontFamily,
             fontWeight = FontWeight.SemiBold,
-            fontSize = 13.sp,
+            fontSize = 15.sp,
             color = MaterialTheme.colorScheme.onSurface,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,

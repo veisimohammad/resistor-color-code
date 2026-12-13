@@ -63,6 +63,9 @@ import androidx.compose.ui.unit.dp
 import com.example.R
 import com.example.model.AppScreen
 import com.example.ui.components.ThemeTogglePill
+import com.example.ui.theme.BandBlackBase
+import com.example.ui.theme.BandBrownBase
+import com.example.ui.theme.BandRedBase
 import com.example.ui.theme.BrightCyan
 import com.example.ui.theme.DeepNavy
 import com.example.ui.theme.ElectricBlue
@@ -294,9 +297,9 @@ fun DashboardScreen(
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
                             listOf(
-                                Color(0xFF7A4420),
-                                Color(0xFF1C2026),
-                                Color(0xFFD92626),
+                                BandBrownBase,
+                                BandBlackBase,
+                                BandRedBase,
                                 MetallicGold,
                             ).forEach { bandDot ->
                                 Box(

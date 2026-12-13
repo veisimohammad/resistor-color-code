@@ -46,6 +46,7 @@ import com.example.R
 import com.example.model.ChartFilter
 import com.example.model.ResistorColor
 import com.example.ui.components.ElectronicsTopBar
+import com.example.ui.theme.DeepNavy
 import com.example.ui.theme.JetBrainsMonoFontFamily
 import com.example.ui.theme.ResistorAppTheme
 
@@ -216,8 +217,8 @@ private fun ResistorColorCard3D(
                 text = color.digit?.toString() ?: if (color == ResistorColor.GOLD) "Au" else "Ag",
                 fontFamily = JetBrainsMonoFontFamily,
                 fontWeight = FontWeight.Bold,
-                fontSize = 20.sp,
-                color = if (color.needsDarkText) Color(0xFF101B35) else Color.White,
+                fontSize = 22.sp,
+                color = if (color.needsDarkText) DeepNavy else Color.White,
             )
         }
 
@@ -240,7 +241,7 @@ private fun ResistorColorCard3D(
                 Text(
                     text = color.englishName,
                     fontFamily = JetBrainsMonoFontFamily,
-                    fontSize = 12.sp,
+                    fontSize = 14.sp,
                     fontWeight = FontWeight.Medium,
                     color = extended.subtleText,
                 )
@@ -301,7 +302,7 @@ private fun SpecMiniCell(
         Text(
             text = label,
             style = MaterialTheme.typography.labelSmall,
-            fontSize = 9.5.sp,
+            fontSize = 11.5.sp,
             color = extended.subtleText,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
@@ -311,7 +312,7 @@ private fun SpecMiniCell(
             text = value,
             fontFamily = JetBrainsMonoFontFamily,
             fontWeight = if (isActive) FontWeight.SemiBold else FontWeight.Normal,
-            fontSize = 11.sp,
+            fontSize = 13.sp,
             color = if (isActive) MaterialTheme.colorScheme.onSurface
             else extended.subtleText.copy(alpha = 0.5f),
             maxLines = 1,

@@ -3,7 +3,7 @@ package com.example.ui.theme
 import androidx.compose.runtime.Immutable
 import androidx.compose.ui.graphics.Color
 
-// Brighter, Modern 2026 Electronics Brand Palette
+// Modern electronics palette (accent colors tuned for WCAG AA contrast on light surfaces)
 val DeepNavy = Color(0xFF131F3D)
 val DeepNavyElevated = Color(0xFF1B2B52)
 val DeepNavyCard = Color(0xFF213462)
@@ -15,21 +15,21 @@ val ElectricBlueSoft = Color(0xFFE0ECFF)
 
 val SkyAzure = Color(0xFF0EA5E9)
 val BrightCyan = Color(0xFF22D3EE)
-val BrightCyanDeep = Color(0xFF0891B2)
+val BrightCyanDeep = Color(0xFF0E7490)
 
 val MetallicGold = Color(0xFFFBBF24)
-val MetallicGoldDeep = Color(0xFFD97706)
+val MetallicGoldDeep = Color(0xFFB45309)
 
 val IceWhite = Color(0xFFF6F9FF)
 val PureWhite = Color(0xFFFFFFFF)
 
 // Secondary Vivid Accents
-val ElectronicPurple = Color(0xFF7C5CFF)
+val ElectronicPurple = Color(0xFF6D4AFF)
 val ElectronicPurpleBright = Color(0xFFA78BFA)
 val ElectronicPurpleLight = Color(0xFFF0ECFF)
 val EmeraldGreen = Color(0xFF10B981)
 val EmeraldGreenBright = Color(0xFF34D399)
-val EmeraldGreenDeep = Color(0xFF059669)
+val EmeraldGreenDeep = Color(0xFF047857)
 val LightGray = Color(0xFFEBF1FA)
 val DarkSlate = Color(0xFF1E293B)
 val MutedSlateLight = Color(0xFF5B6B86)
@@ -57,7 +57,7 @@ val BandBrownBase = Color(0xFF7A4420)
 val BandBrownHighlight = Color(0xFFA96A3F)
 val BandBrownShadow = Color(0xFF45240E)
 
-val BandRedBase = Color(0xFFE02424)
+val BandRedBase = Color(0xFFDC2626)
 val BandRedHighlight = Color(0xFFFF6B6B)
 val BandRedShadow = Color(0xFF8C1111)
 

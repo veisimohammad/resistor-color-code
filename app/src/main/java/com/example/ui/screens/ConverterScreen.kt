@@ -157,7 +157,7 @@ fun ConverterScreen(
                         textStyle = TextStyle(
                             fontFamily = JetBrainsMonoFontFamily,
                             fontWeight = FontWeight.Bold,
-                            fontSize = 22.sp,
+                            fontSize = 24.sp,
                             color = MaterialTheme.colorScheme.onSurface,
                             textAlign = TextAlign.Start,
                         ),
@@ -180,7 +180,7 @@ fun ConverterScreen(
                                 text = stringResource(unit.shortRes),
                                 fontFamily = JetBrainsMonoFontFamily,
                                 fontWeight = FontWeight.Bold,
-                                fontSize = 18.sp,
+                                fontSize = 20.sp,
                                 color = extended.purple,
                             )
                         },
@@ -265,7 +265,7 @@ fun ConverterScreen(
                                     Text(
                                         text = preset.label,
                                         fontFamily = JetBrainsMonoFontFamily,
-                                        fontSize = 12.sp,
+                                        fontSize = 14.sp,
                                         fontWeight = FontWeight.SemiBold,
                                         color = if (active) MaterialTheme.colorScheme.primary
                                         else MaterialTheme.colorScheme.onSurface,
@@ -423,7 +423,7 @@ fun ConverterScreen(
                                         text = role.badgeValue(color),
                                         fontFamily = JetBrainsMonoFontFamily,
                                         fontWeight = FontWeight.Bold,
-                                        fontSize = 13.sp,
+                                        fontSize = 15.sp,
                                         color = extended.cyan,
                                     )
                                 }
@@ -497,7 +497,7 @@ private fun CompactColorOptionChip(
                 text = valueText,
                 fontFamily = JetBrainsMonoFontFamily,
                 fontWeight = FontWeight.Bold,
-                fontSize = 12.sp,
+                fontSize = 14.sp,
                 color = MaterialTheme.colorScheme.onSurface,
             )
             Text(

@@ -22,12 +22,15 @@ import kotlinx.coroutines.launch
 data class ResistorUiState(
     val currentScreen: AppScreen = AppScreen.DASHBOARD,
     val isDarkTheme: Boolean = false,
+    // Calculator state
     val calcBandCount: BandCount = BandCount.FOUR,
     val calcBands: List<ResistorColor> = BandCount.FOUR.defaultBands(),
     val selectedBandIndex: Int = 0,
     val calcResult: CalculationResult = ResistorCalculatorEngine.calculate(
-        BandCount.FOUR, BandCount.FOUR.defaultBands(),
+        BandCount.FOUR,
+        BandCount.FOUR.defaultBands(),
     ),
+    // Converter state
     val converterInput: String = "4.7",
     val converterUnit: ResistanceUnit = ResistanceUnit.KILO_OHM,
     val converterBandCount: BandCount = BandCount.FOUR,
@@ -40,11 +43,14 @@ data class ResistorUiState(
         tolerance = ResistorColor.GOLD,
         tempCo = ResistorColor.BROWN,
     ),
+    // Color chart filter
     val chartFilter: ChartFilter = ChartFilter.ALL,
 )
 
 class ResistorViewModel(application: Application) : AndroidViewModel(application) {
+
     private val themePreferences = ThemePreferences(application.applicationContext)
+
     private val _uiState = MutableStateFlow(ResistorUiState())
     val uiState: StateFlow<ResistorUiState> = _uiState.asStateFlow()
 
@@ -56,14 +62,23 @@ class ResistorViewModel(application: Application) : AndroidViewModel(application
         }
     }
 
-    fun navigateTo(screen: AppScreen) { _uiState.update { it.copy(currentScreen = screen) } }
-    fun navigateBack() { _uiState.update { it.copy(currentScreen = AppScreen.DASHBOARD) } }
+    fun navigateTo(screen: AppScreen) {
+        _uiState.update { it.copy(currentScreen = screen) }
+    }
+
+    fun navigateBack() {
+        _uiState.update { it.copy(currentScreen = AppScreen.DASHBOARD) }
+    }
 
     fun toggleTheme() {
         val next = !_uiState.value.isDarkTheme
         _uiState.update { it.copy(isDarkTheme = next) }
-        viewModelScope.launch { themePreferences.setDarkTheme(next) }
+        viewModelScope.launch {
+            themePreferences.setDarkTheme(next)
+        }
     }
+
+    // --- Calculator Actions ---
 
     fun setCalcBandCount(bandCount: BandCount) {
         val current = _uiState.value
@@ -109,13 +124,15 @@ class ResistorViewModel(application: Application) : AndroidViewModel(application
         }
     }
 
+    // --- Converter Actions ---
+
     fun onConverterInputChange(raw: String) {
         val filtered = raw.filter { ch ->
-            ch in '0'..'9' || ch in '۰'..'۹' || ch in '٠'..'٩' ||
-                ch == '.' || ch == '٫' || ch == ',' || ch == '/'
+            ch in '0'..'9' || ch in '۰'..'۹' || ch in '٠'..'٩' || ch == '.' || ch == '٫' || ch == ','
         }
-        val separatorCount = filtered.count { it == '.' || it == '٫' || it == ',' || it == '/' }
-        if (separatorCount > 1 || filtered.length > 12) return
+        val dotCount = filtered.count { it == '.' || it == '٫' || it == ',' }
+        if (dotCount > 1 || filtered.length > 12) return
+
         _uiState.update { state ->
             state.copy(
                 converterInput = filtered,
@@ -135,8 +152,11 @@ class ResistorViewModel(application: Application) : AndroidViewModel(application
             state.copy(
                 converterUnit = unit,
                 conversionResult = ResistorCalculatorEngine.convertToBands(
-                    state.converterInput, unit, state.converterBandCount,
-                    state.converterTolerance, state.converterTempCo,
+                    rawInput = state.converterInput,
+                    unit = unit,
+                    bandCount = state.converterBandCount,
+                    tolerance = state.converterTolerance,
+                    tempCo = state.converterTempCo,
                 ),
             )
         }
@@ -147,8 +167,11 @@ class ResistorViewModel(application: Application) : AndroidViewModel(application
             state.copy(
                 converterBandCount = bandCount,
                 conversionResult = ResistorCalculatorEngine.convertToBands(
-                    state.converterInput, state.converterUnit, bandCount,
-                    state.converterTolerance, state.converterTempCo,
+                    rawInput = state.converterInput,
+                    unit = state.converterUnit,
+                    bandCount = bandCount,
+                    tolerance = state.converterTolerance,
+                    tempCo = state.converterTempCo,
                 ),
             )
         }
@@ -160,8 +183,11 @@ class ResistorViewModel(application: Application) : AndroidViewModel(application
             state.copy(
                 converterTolerance = color,
                 conversionResult = ResistorCalculatorEngine.convertToBands(
-                    state.converterInput, state.converterUnit, state.converterBandCount,
-                    color, state.converterTempCo,
+                    rawInput = state.converterInput,
+                    unit = state.converterUnit,
+                    bandCount = state.converterBandCount,
+                    tolerance = color,
+                    tempCo = state.converterTempCo,
                 ),
             )
         }
@@ -173,8 +199,11 @@ class ResistorViewModel(application: Application) : AndroidViewModel(application
             state.copy(
                 converterTempCo = color,
                 conversionResult = ResistorCalculatorEngine.convertToBands(
-                    state.converterInput, state.converterUnit, state.converterBandCount,
-                    state.converterTolerance, color,
+                    rawInput = state.converterInput,
+                    unit = state.converterUnit,
+                    bandCount = state.converterBandCount,
+                    tolerance = state.converterTolerance,
+                    tempCo = color,
                 ),
             )
         }
@@ -186,43 +215,59 @@ class ResistorViewModel(application: Application) : AndroidViewModel(application
                 converterInput = preset.value,
                 converterUnit = preset.unit,
                 conversionResult = ResistorCalculatorEngine.convertToBands(
-                    preset.value, preset.unit, state.converterBandCount,
-                    state.converterTolerance, state.converterTempCo,
+                    rawInput = preset.value,
+                    unit = preset.unit,
+                    bandCount = state.converterBandCount,
+                    tolerance = state.converterTolerance,
+                    tempCo = state.converterTempCo,
                 ),
             )
         }
     }
 
-    fun setChartFilter(filter: ChartFilter) { _uiState.update { it.copy(chartFilter = filter) } }
+    // --- Chart Filter ---
 
-    /**
-     * Re-encodes the current resistance at the target precision. This keeps the represented
-     * resistance stable instead of inserting/removing a digit without compensating the multiplier.
-     * If the target band format cannot represent the value, use that format's documented default.
-     */
+    fun setChartFilter(filter: ChartFilter) {
+        _uiState.update { it.copy(chartFilter = filter) }
+    }
+
     private fun adaptBands(
         from: BandCount,
         bands: List<ResistorColor>,
         to: BandCount,
     ): List<ResistorColor> {
         if (bands.size != from.count) return to.defaultBands()
-        val current = ResistorCalculatorEngine.calculate(from, bands)
-        val toleranceIndex = from.roles().indexOf(com.example.model.BandRole.TOLERANCE)
-        val tolerance = bands.getOrNull(toleranceIndex)
-            ?.takeIf { it.tolerancePercent != null } ?: ResistorColor.GOLD
-        val tempCo = if (from == BandCount.SIX) {
-            bands.last().takeIf { it.tempCoPpm != null } ?: ResistorColor.BROWN
-        } else ResistorColor.BROWN
-
-        return when (val converted = ResistorCalculatorEngine.convertToBands(
-            rawInput = current.ohms.toString(),
-            unit = ResistanceUnit.OHM,
-            bandCount = to,
-            tolerance = tolerance,
-            tempCo = tempCo,
-        )) {
-            is ConversionResult.Success -> converted.bands
-            ConversionResult.InvalidInput, ConversionResult.OutOfRange -> to.defaultBands()
+        return when (from to to) {
+            BandCount.FOUR to BandCount.FIVE -> listOf(
+                bands[0],
+                bands[1],
+                ResistorColor.BLACK,
+                bands[2],
+                bands[3],
+            )
+            BandCount.FOUR to BandCount.SIX -> listOf(
+                bands[0],
+                bands[1],
+                ResistorColor.BLACK,
+                bands[2],
+                bands[3],
+                ResistorColor.BROWN,
+            )
+            BandCount.FIVE to BandCount.FOUR -> listOf(
+                bands[0],
+                bands[1],
+                bands[3],
+                bands[4],
+            )
+            BandCount.FIVE to BandCount.SIX -> bands + ResistorColor.BROWN
+            BandCount.SIX to BandCount.FIVE -> bands.take(5)
+            BandCount.SIX to BandCount.FOUR -> listOf(
+                bands[0],
+                bands[1],
+                bands[3],
+                bands[4],
+            )
+            else -> to.defaultBands()
         }
     }
 }

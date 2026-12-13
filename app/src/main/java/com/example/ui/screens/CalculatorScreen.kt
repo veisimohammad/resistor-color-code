@@ -200,7 +200,7 @@ fun CalculatorScreen(
                                     text = result.toleranceLabel,
                                     fontFamily = JetBrainsMonoFontFamily,
                                     fontWeight = FontWeight.Bold,
-                                    fontSize = 12.sp,
+                                    fontSize = 14.sp,
                                     color = MaterialTheme.colorScheme.primary,
                                 )
                             }
@@ -220,7 +220,7 @@ fun CalculatorScreen(
                                 text = result.smartDisplay,
                                 fontFamily = JetBrainsMonoFontFamily,
                                 fontWeight = FontWeight.Bold,
-                                fontSize = 34.sp,
+                                fontSize = 40.sp,
                                 color = MaterialTheme.colorScheme.onSurface,
                                 modifier = Modifier.testTag("calc_result_value"),
                             )
@@ -435,8 +435,8 @@ private fun BandTabPill(
                     text = index.toString(),
                     fontFamily = JetBrainsMonoFontFamily,
                     fontWeight = FontWeight.Bold,
-                    fontSize = 10.sp,
-                    color = if (isSelected) Color.Black else extended.subtleText,
+                    fontSize = 12.sp,
+                    color = if (isSelected) MaterialTheme.colorScheme.onSecondary else extended.subtleText,
                 )
             }
             ColorCylinderSwatch3D(
@@ -512,7 +512,7 @@ private fun ColorPickerButton3D(
         Text(
             text = badgeText,
             fontFamily = JetBrainsMonoFontFamily,
-            fontSize = 11.sp,
+            fontSize = 13.sp,
             fontWeight = FontWeight.Medium,
             color = if (isSelected) extended.cyan else extended.subtleText,
             maxLines = 1,

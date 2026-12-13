@@ -169,9 +169,9 @@ fun RealisticResistor3DStage(
                 Text(
                     text = "IEC 60062",
                     fontFamily = JetBrainsMonoFontFamily,
-                    fontSize = 11.sp,
+                    fontSize = 13.sp,
                     fontWeight = FontWeight.Medium,
-                    color = extended.subtleText.copy(alpha = 0.8f),
+                    color = extended.subtleText,
                 )
             }
 
