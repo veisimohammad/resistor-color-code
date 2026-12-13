@@ -46,6 +46,7 @@ import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
@@ -200,7 +201,7 @@ fun CalculatorScreen(
                                     text = result.toleranceLabel,
                                     fontFamily = JetBrainsMonoFontFamily,
                                     fontWeight = FontWeight.Bold,
-                                    fontSize = 12.sp,
+                                    fontSize = 14.sp,
                                     color = MaterialTheme.colorScheme.primary,
                                 )
                             }
@@ -220,7 +221,7 @@ fun CalculatorScreen(
                                 text = result.smartDisplay,
                                 fontFamily = JetBrainsMonoFontFamily,
                                 fontWeight = FontWeight.Bold,
-                                fontSize = 34.sp,
+                                fontSize = 40.sp,
                                 color = MaterialTheme.colorScheme.onSurface,
                                 modifier = Modifier.testTag("calc_result_value"),
                             )
@@ -426,17 +427,30 @@ private fun BandTabPill(
         ) {
             Box(
                 modifier = Modifier
-                    .size(16.dp)
+                    .size(24.dp)
                     .clip(CircleShape)
-                    .background(if (isSelected) extended.cyan else extended.cardSurfaceAlt),
+                    .background(
+                        if (isSelected) extended.cyan else extended.cyan.copy(alpha = 0.18f),
+                    )
+                    .border(
+                        width = 1.dp,
+                        color = if (isSelected) extended.cyan else extended.cyan.copy(alpha = 0.45f),
+                        shape = CircleShape,
+                    ),
                 contentAlignment = Alignment.Center,
             ) {
                 Text(
                     text = index.toString(),
                     fontFamily = JetBrainsMonoFontFamily,
                     fontWeight = FontWeight.Bold,
-                    fontSize = 10.sp,
-                    color = if (isSelected) Color.Black else extended.subtleText,
+                    fontSize = 13.sp,
+                    lineHeight = 16.sp,
+                    textAlign = TextAlign.Center,
+                    color = if (isSelected) {
+                        MaterialTheme.colorScheme.onSecondary
+                    } else {
+                        MaterialTheme.colorScheme.onSurface
+                    },
                 )
             }
             ColorCylinderSwatch3D(
@@ -448,7 +462,7 @@ private fun BandTabPill(
         }
         Text(
             text = stringResource(role.labelRes),
-            style = MaterialTheme.typography.labelSmall,
+            style = MaterialTheme.typography.labelMedium,
             fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
             color = if (isSelected) MaterialTheme.colorScheme.onSurface else extended.subtleText,
             maxLines = 1,
@@ -512,7 +526,7 @@ private fun ColorPickerButton3D(
         Text(
             text = badgeText,
             fontFamily = JetBrainsMonoFontFamily,
-            fontSize = 11.sp,
+            fontSize = 13.sp,
             fontWeight = FontWeight.Medium,
             color = if (isSelected) extended.cyan else extended.subtleText,
             maxLines = 1,
