@@ -85,11 +85,47 @@
     <string name="about_degree_2">کارشناسی مهندسی نرم‌افزار</string>
     <string name="about_description">«این اپلیکیشن با هدف ارائه ابزاری ساده، دقیق و کاربردی برای محاسبه کد رنگ مقاومت‌های الکترونیکی طراحی شده است تا دانشجویان، هنرجویان الکترونیک، تعمیرکاران و علاقه‌مندان بتوانند به‌راحتی مقدار مقاومت را از روی نوارهای رنگی تشخیص دهند.»</string>
     <string name="about_footer">طراحی و توسعه: مهندس محمد ویسی</string>
-    <string name="about_version">نسخه ۱.۰ • استاندارد IEC 60062</string>
+    <string name="about_version">نسخه ۱.۲ • استاندارد IEC 60062</string>
     <string name="about_feature_offline">کاملاً آفلاین</string>
     <string name="about_feature_bands">۴، ۵ و ۶ نواره</string>
     <string name="about_feature_iec">دقت استاندارد</string>
-    <string name="about_palette_title">پالت رنگی و تایپوگرافی برند</string>
+
+    <string name="about_role">طراح و توسعه‌دهنده‌ی برنامه</string>
+    <string name="about_stat_colors_value">۱۲</string>
+    <string name="about_stat_colors_label">رنگ استاندارد</string>
+    <string name="about_stat_types_value">۴ • ۵ • ۶</string>
+    <string name="about_stat_types_label">نواره</string>
+    <string name="about_stat_offline_value">آفلاین</string>
+    <string name="about_stat_offline_label">بدون نیاز به اینترنت</string>
+
+    <string name="about_section_app">درباره‌ی برنامه</string>
+    <string name="about_app_intro">«کد رنگ مقاومت» ابزاری برای خواندن و ساختن کد رنگ مقاومت‌های الکترونیکی است. رنگ نوارها را انتخاب کنید تا مقدار اهم، تلورانس و بازه‌ی مجاز مقاومت بلافاصله نمایش داده شود؛ یا مقدار دلخواه را وارد کنید تا ترتیب درست نوارهای رنگی را ببینید.</string>
+
+    <string name="about_section_features">امکانات برنامه</string>
+    <string name="about_feat_calc_title">ماشین‌حساب کد رنگ</string>
+    <string name="about_feat_calc_desc">رنگ هر نوار را روی مقاومت سه‌بعدی انتخاب کنید؛ مقدار، تلورانس، ضریب دما و بازه‌ی مجاز در لحظه نمایش داده می‌شود. هر سه حالت ۴، ۵ و ۶ نواره پشتیبانی می‌شود.</string>
+    <string name="about_feat_conv_title">تبدیل مقدار به کد رنگ</string>
+    <string name="about_feat_conv_desc">مقدار را به اهم، کیلواهم یا مگااهم وارد کنید یا از مقادیر پرکاربرد مثل 220 Ω و 4.7 kΩ شروع کنید. اگر مقدار دقیقاً با نوارهای رنگی قابل نمایش نباشد، نزدیک‌ترین مقدار به شما نشان داده می‌شود.</string>
+    <string name="about_feat_chart_title">جدول مرجع IEC 60062</string>
+    <string name="about_feat_chart_desc">۱۲ رنگ استاندارد همراه با رقم، ضریب، تلورانس و ضریب دمایی. با فیلترها فقط ارقام، رنگ‌های دارای تلورانس یا دارای ضریب دما را ببینید.</string>
+    <string name="about_feat_field_title">مناسب کارگاه و کلاس</string>
+    <string name="about_feat_field_desc">حالت روز و شب، رابط کاملاً فارسی و راست‌چین و کارکرد بدون اینترنت؛ هر جا که مقاومتی دستتان است، ابزارتان هم همراهتان است.</string>
+
+    <string name="about_section_guide">راهنمای سریع خواندن مقاومت</string>
+    <string name="about_guide_step1">از نواری شروع کنید که به یکی از دو سر مقاومت نزدیک‌تر است. نوار تلورانس (معمولاً طلایی یا نقره‌ای) در انتهای دیگر و کمی جدا از بقیه قرار دارد.</string>
+    <string name="about_guide_step2">در مقاومت ۴ نواره، دو نوار اول دو رقم‌اند، نوار سوم ضریب (توان ۱۰) و نوار چهارم تلورانس است.</string>
+    <string name="about_guide_step3">در مقاومت ۵ نواره سه رقم داریم و بعد ضریب و تلورانس. در ۶ نواره، نوار ششم ضریب دمایی بر حسب ppm/°C را نشان می‌دهد.</string>
+    <string name="about_guide_example">مثال: زرد، بنفش، قرمز و طلایی یعنی ۴۷ × ۱۰۰ = ۴۷۰۰ اهم (۴٫۷ کیلواهم) با تلورانس ۵ درصد.</string>
+
+    <string name="about_section_standard">استاندارد و دقت</string>
+    <string name="about_standard_body">رنگ‌ها و مقادیر بر پایه‌ی استاندارد IEC 60062 هستند. تلورانس از ۱۰٪ تا ۰٫۰۵٪ و ضریب دمایی از ۲۵۰ تا ۱ ppm/°C پوشش داده شده است.</string>
+    <string name="about_standard_tip">نکته: رنگ نوارها در مقاومت‌های قدیمی یا سوخته ممکن است تغییر کند. برای کارهای حساس، مقدار را با مولتی‌متر هم بررسی کنید.</string>
+
+    <string name="about_section_audience">برای چه کسانی؟</string>
+    <string name="about_audience_students">دانشجویان</string>
+    <string name="about_audience_learners">هنرجویان الکترونیک</string>
+    <string name="about_audience_repair">تعمیرکاران</string>
+    <string name="about_audience_hobbyists">علاقه‌مندان</string>
 
     <!-- Theme Labels -->
     <string name="theme_dark">حالت شب</string>
